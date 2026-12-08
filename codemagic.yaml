@@ -1,0 +1,44 @@
+workflows:
+  ios-build:
+    name: Koma iOS Build (unsigned IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          brew install xcodegen || brew upgrade xcodegen
+          xcodegen --version
+      - name: Generate Xcode project
+        script: |
+          xcodegen generate
+          ls -la Koma.xcodeproj
+      - name: Build (no code signing)
+        script: |
+          set -e
+          xcodebuild \
+            -project Koma.xcodeproj \
+            -scheme Koma \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/Koma.xcarchive \
+            archive \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Package unsigned IPA
+        script: |
+          set -e
+          APP="build/Koma.xcarchive/Products/Applications/Koma.app"
+          ls -la "$APP"
+          mkdir -p build/ipa/Payload
+          cp -R "$APP" build/ipa/Payload/
+          cd build/ipa
+          zip -qry Koma.ipa Payload
+          cd ../..
+          ls -la build/ipa/Koma.ipa
+    artifacts:
+      - build/ipa/Koma.ipa

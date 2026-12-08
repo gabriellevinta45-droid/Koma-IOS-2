@@ -1,0 +1,41 @@
+name: Koma
+
+options:
+  bundleIdPrefix: com.tuo.koma
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+packages:
+  KomaCore:
+    path: KomaCore
+
+targets:
+  Koma:
+    type: application
+    platform: iOS
+    sources:
+      - path: Koma
+        excludes:
+          - "Info.plist"
+          - "Koma-CarPlay.entitlements"
+    dependencies:
+      - package: KomaCore
+    settings:
+      base:
+        PRODUCT_NAME: Koma
+        PRODUCT_BUNDLE_IDENTIFIER: com.tuo.koma.ios
+        MARKETING_VERSION: "1.1.0"
+        CURRENT_PROJECT_VERSION: "47"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Koma/Info.plist
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+        ENABLE_BITCODE: NO
